@@ -38,6 +38,11 @@ def check(entry: str) -> None:
     # never on an abstract summary.
     assert " I froze " in entry, "fridge must own the freezing"
     assert entry.endswith("door shut."), "ending beat changed"
+    # The complaint stays in the fridge's own voice: it froze the cake,
+    # it guards the anniversary, and it closes its own door. No narrator
+    # explains the joke after the final action lands.
+    assert "your wedding-cake" in entry, "cake must stay Maya's"
+    assert entry.count("—") == 1, "one turn, one dash"
 
 
 def main() -> None:
